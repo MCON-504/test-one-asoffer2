@@ -36,7 +36,17 @@ def add_recipe():
         3. Call create_recipe() from services and return the result with status 201.
     """
     # TODO: Implement this route
-    pass
+    data = request.get_json()
+    title = data.get("title")
+    description = data.get("description")
+    instructions = data.get("instructions")
+    prep_time = data.get("prep_time")
+    user_id = data.get("user_id")
+
+    if not title or not description or not instructions or not prep_time or not user_id:
+        return {"error": "title, description, instructions, prep_time, and user_id are required"}, 400
+    result = create_recipe(data)
+    return result, 201
 
 
 @main.route("/api/recipes/<int:recipe_id>", methods=["PUT"])
@@ -49,7 +59,9 @@ def modify_recipe(recipe_id: int):
         3. Return the updated recipe as JSON.
     """
     # TODO: Implement this route
-    pass
+    data = request.get_json()
+    result = update_recipe(recipe_id, data)
+    return jsonify(result)
 
 
 @main.route("/api/recipes/<int:recipe_id>", methods=["DELETE"])
@@ -61,4 +73,5 @@ def remove_recipe(recipe_id: int):
         2. Return a 204 No Content response.
     """
     # TODO: Implement this route
-    pass
+    delete_recipe(recipe_id)
+    return {"error": "no content"}, 204
